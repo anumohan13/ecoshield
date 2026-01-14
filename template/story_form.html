@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Story Generator</title>
+</head>
+<body>
+    <h1>Enter a sentence to generate a story</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="prompt" rows="4" cols="50" placeholder="Enter your sentence here..."></textarea><br><br>
+        <button type="submit">Generate Story</button>
+    </form>
+
+    {% if story %}
+    <h2>Generated Story:</h2>
+    <p style="white-space: pre-wrap;">{{ story }}</p>
+    {% endif %}
+</body>
+</html>
